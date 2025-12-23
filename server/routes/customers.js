@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const customerController = require('../controllers/customerController');
+const { authMiddleware } = require('../middleware/auth');
+
+router.get('/', authMiddleware, customerController.getCustomers);
+router.get('/:id', authMiddleware, customerController.getCustomerById);
+router.get('/:id/history', authMiddleware, customerController.getCustomerHistory);
+router.post('/', authMiddleware, customerController.createCustomer);
+router.put('/:id', authMiddleware, customerController.updateCustomer);
+router.delete('/:id', authMiddleware, customerController.deleteCustomer);
+
+module.exports = router;

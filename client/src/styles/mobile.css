@@ -1,0 +1,174 @@
+/* Mobile Responsive Styles */
+
+/* iPhone 15 Plus: 430x932 */
+@media only screen and (max-width: 768px) {
+  /* POS Layout */
+  .pos-container {
+    padding: 10px !important;
+  }
+
+  .pos-container .ant-row {
+    flex-direction: column;
+  }
+
+  .pos-container .ant-col {
+    max-width: 100% !important;
+  }
+
+  /* Giỏ hàng full width trên mobile */
+  .pos-container .ant-col:first-child {
+    margin-bottom: 16px;
+  }
+
+  /* Table responsive */
+  .ant-table {
+    font-size: 13px;
+  }
+
+  .ant-table-thead > tr > th {
+    padding: 8px 4px !important;
+    font-size: 12px;
+  }
+
+  .ant-table-tbody > tr > td {
+    padding: 8px 4px !important;
+  }
+
+  /* Input số lượng nhỏ hơn */
+  .ant-input-number {
+    font-size: 14px;
+  }
+
+  /* Button nhỏ hơn trên mobile */
+  .ant-btn-lg {
+    font-size: 14px !important;
+    height: 42px !important;
+  }
+
+  /* Card padding */
+  .ant-card-body {
+    padding: 12px !important;
+  }
+
+  /* AutoComplete dropdown */
+  .ant-select-dropdown {
+    max-height: 50vh !important;
+  }
+
+  /* Product image trong dropdown */
+  .ant-select-item-option-content img {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  /* Modal full screen trên mobile */
+  .ant-modal {
+    max-width: 100% !important;
+    margin: 0 !important;
+    top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .ant-modal-content {
+    border-radius: 0 !important;
+  }
+
+  /* Form items */
+  .ant-form-item {
+    margin-bottom: 12px !important;
+  }
+
+  /* Search bar */
+  .ant-input-search-large {
+    font-size: 14px !important;
+  }
+
+  /* Barcode scanner button */
+  .ant-input-search-button {
+    padding: 0 12px !important;
+  }
+}
+
+/* iPhone 15 Plus landscape */
+@media only screen 
+  and (min-device-width: 430px) 
+  and (max-device-width: 932px) 
+  and (orientation: landscape) {
+  
+  .pos-container .ant-row {
+    flex-direction: row;
+  }
+
+  .pos-container .ant-col:first-child {
+    flex: 0 0 60% !important;
+    max-width: 60% !important;
+  }
+
+  .pos-container .ant-col:last-child {
+    flex: 0 0 40% !important;
+    max-width: 40% !important;
+  }
+}
+
+/* Barcode Scanner Mobile Optimization */
+@media only screen and (max-width: 768px) {
+  .barcode-scanner-modal .ant-modal-content {
+    height: 100vh !important;
+  }
+
+  .barcode-scanner-modal video {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 70vh !important;
+  }
+
+  .barcode-scanner-modal .ant-modal-body {
+    padding: 0 !important;
+  }
+
+  .barcode-scanner-modal .ant-modal-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px;
+    background: white;
+    border-top: 1px solid #f0f0f0;
+  }
+}
+
+/* Touch-friendly buttons */
+@media only screen and (max-width: 768px) {
+  .ant-btn {
+    min-height: 44px; /* Apple's recommended touch target size */
+    min-width: 44px;
+  }
+
+  .ant-input-number-handler {
+    height: 44px !important;
+  }
+}
+
+/* Prevent zoom on input focus (iOS) */
+@media only screen and (max-width: 768px) {
+  input[type="text"],
+  input[type="number"],
+  textarea,
+  select {
+    font-size: 16px !important; /* Prevents iOS zoom */
+  }
+}
+
+/* PWA Safe Area (for notch devices like iPhone 15) */
+@supports (padding: max(0px)) {
+  .ant-layout-header,
+  .ant-card {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  .ant-modal-content {
+    padding-top: max(0px, env(safe-area-inset-top));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}

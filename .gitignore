@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+client/node_modules/
+package-lock.json
+client/package-lock.json
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Build output
+dist/
+build/
+client/dist/
+client/build/
+
+# Uploads & data
+uploads/
+backups/
+*.sql
+*.sql.gz
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# PM2
+.pm2/
+ecosystem.config.js
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Misc
+.cache/
+temp/
+tmp/

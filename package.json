@@ -1,0 +1,76 @@
+{
+  "name": "cuahang-diennuoc",
+  "version": "1.0.0",
+  "description": "Hệ thống quản lý bán hàng cho cửa hàng điện nước",
+  "main": "electron.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "nodemon server/index.js",
+    "client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "electron": "electron .",
+    "electron-dev": "concurrently \"npm run server\" \"wait-on http://localhost:5000 && npm run client\" \"wait-on http://localhost:3000 && electron .\"",
+    "build-exe": "npm run build && electron-builder",
+    "init-db": "node server/scripts/initDatabase.js",
+    "test-db": "node server/scripts/testConnection.js",
+    "install-all": "npm install && cd client && npm install && cd .."
+  },
+  "build": {
+    "appId": "com.cuahang.diennuoc",
+    "productName": "Quản Lý Cửa Hàng Điện Nước",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron.js",
+      "server/**/*",
+      "client/dist/**/*",
+      "node_modules/**/*",
+      "package.json",
+      ".env.example"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Quản Lý Cửa Hàng"
+    }
+  },
+  "keywords": [
+    "pos",
+    "inventory",
+    "sales"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "csv-parser": "^3.0.0",
+    "csv-writer": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "moment": "^2.29.4",
+    "multer": "^1.4.5-lts.1",
+    "pdfkit": "^0.13.0",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.1",
+    "electron": "^39.2.6",
+    "electron-builder": "^26.0.12",
+    "nodemon": "^3.0.1",
+    "wait-on": "^9.0.3"
+  }
+}
